@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0"
+         metadata-complete="false">
+
+  <display-name>Pahana Edu</display-name>
+
+  <welcome-file-list>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>login.jsp</welcome-file>
+  </welcome-file-list>
+
+  <jsp-config>
+    <jsp-property-group>
+      <url-pattern>*.jsp</url-pattern>
+      <!-- Order matters: el-ignored BEFORE page-encoding / scripting-invalid -->
+      <el-ignored>false</el-ignored>
+      <page-encoding>UTF-8</page-encoding>
+      <scripting-invalid>true</scripting-invalid>
+      <!-- You can add more here in this order:
+           is-xml?, include-prelude*, include-coda*, deferred-syntax-allowed-as-literal?,
+           trim-directive-whitespaces?, default-content-type?, buffer?, error-on-undeclared-namespace? -->
+    </jsp-property-group>
+  </jsp-config>
+
+  <session-config>
+    <session-timeout>60</session-timeout>
+  </session-config>
+</web-app>
