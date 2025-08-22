@@ -50,7 +50,13 @@ public class GenerateBillController extends HttpServlet {
                     .build();
 
             billingService.saveBill(bill);
-            billingService.exportBillText(bill, oc.get());
+            try {
+                billingService.exportBillText(bill, oc.get());
+            } catch (RuntimeException ex) {
+                // surface a soft warning on the page if you like
+                req.setAttribute("exportWarning", "Bill saved, but failed to write the .txt copy: " + ex.getMessage());
+            }
+
 
             req.setAttribute("customer", oc.get());
             req.setAttribute("bill", bill);

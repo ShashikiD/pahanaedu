@@ -56,7 +56,13 @@ public class BillingController extends HttpServlet {
                     .build();
 
             billingService.saveBill(bill);          // persist (CSV/text/DB as you implement)
-            billingService.exportBillText(bill, oc.get()); // write a .txt under /bills
+            try {
+                billingService.exportBillText(bill, oc.get());
+            } catch (RuntimeException ex) {
+                // surface a soft warning on the page if you like
+                req.setAttribute("exportWarning", "Bill saved, but failed to write the .txt copy: " + ex.getMessage());
+            }
+
 
             req.setAttribute("customer", oc.get());
             req.setAttribute("bill", bill);

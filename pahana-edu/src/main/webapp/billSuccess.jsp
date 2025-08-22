@@ -13,8 +13,12 @@
     </tbody>
   </table>
   <div style="margin-top:12px">
-    <a class="btn" href="${pageContext.request.contextPath}/billing.jsp">Back to Billing</a>
-    <a class="btn success" href="${pageContext.request.contextPath}/bills.jsp">View Bills</a>
-  </div>
+
+  <a class="btn" href="<c:url value='/billing'/>">Back to Billing</a>
+
+  
+  <a class="btn success" href="<c:url value='/bills'/>">View Bills</a>
+</div>
+
 </div>
 <%@ include file="/footer.jsp" %>

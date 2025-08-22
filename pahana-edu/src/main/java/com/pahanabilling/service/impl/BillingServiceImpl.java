@@ -101,29 +101,41 @@ public class BillingServiceImpl implements BillingService {
 
     @Override
     public void exportBillText(Bill bill, Customer customer) {
+        // Write a human-readable .txt copy of the bill, but do not fail the flow if it breaks
         try {
-            Files.createDirectories(StoragePaths.BILLS_DIR);
-            Path out = StoragePaths.BILLS_DIR.resolve(bill.getBillId() + ".txt");
-            String content = ""
-                    + "Pahana Edu - Billing Statement\n"
-                    + "------------------------------------\n"
-                    + "Bill ID   : " + bill.getBillId() + "\n"
-                    + "Account No: " + bill.getCustomerAccountNo() + "\n"
-                    + "Name      : " + (customer != null ? customer.getFullName() : "") + "\n"
-                    + "Address   : " + (customer != null ? customer.getStreetAddress() : "") + "\n"
-                    + "Phone     : " + (customer != null ? customer.getPhoneNumber() : "") + "\n"
-                    + "Units     : " + bill.getUnits() + "\n"
-                    + "------------------------------------\n"
-                    + "Total Due : " + bill.getTotalAmount().toPlainString() + "\n"
-                    + "Created   : " + bill.getCreatedAt() + "\n"
-                    + "------------------------------------\n";
-            Files.write(out, content.getBytes(StandardCharsets.UTF_8));
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to export bill text: " + e.getMessage(), e);
+            // Ensure ./bills exists (relative to the working directory)
+            java.nio.file.Path dir = StoragePaths.BILLS_DIR;
+            java.nio.file.Files.createDirectories(dir);
+
+            String fileName = bill.getBillId() + "-" + bill.getCustomerAccountNo() + ".txt";
+            java.nio.file.Path out = dir.resolve(fileName);
+
+            java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+            String content =
+                    "Pahana Edu — Bill\n" +
+                    "------------------------------------\n" +
+                    "Bill ID   : " + bill.getBillId() + "\n" +
+                    "Account   : " + bill.getCustomerAccountNo() + "\n" +
+                    "Customer  : " + customer.getFullName() + "\n" +
+                    "Units     : " + bill.getUnits() + "\n" +
+                    "Total     : " + bill.getTotalAmount() + "\n" +
+                    "Created   : " + bill.getCreatedAt().format(fmt) + "\n" +
+                    "------------------------------------\n";
+
+            java.nio.file.Files.writeString(
+                    out,
+                    content,
+                    java.nio.charset.StandardCharsets.UTF_8,
+                    java.nio.file.StandardOpenOption.CREATE,
+                    java.nio.file.StandardOpenOption.TRUNCATE_EXISTING
+            );
+        } catch (Exception e) {
+            // Don't break bill generation if exporting fails
+            System.err.println("WARN: Could not export bill text: " + e.getMessage());
         }
     }
 
-    // ---------- Queries ----------
 
     @Override
     public synchronized List<Bill> listAll() {

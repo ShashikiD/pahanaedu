@@ -8,10 +8,15 @@
         <thead><tr><th>Bill ID</th><th>Account</th><th>Units</th><th>Total</th><th>Created</th></tr></thead>
         <tbody>
           <c:forEach var="b" items="${bills}">
-            <tr>
-              <td>${b.billId}</td><td>${b.customerAccountNo}</td><td>${b.units}</td><td>${b.totalAmount}</td><td>${b.createdAt}</td>
-            </tr>
-          </c:forEach>
+  <tr>
+    <td>${b.billId}</td>
+    <td>${b.customerAccountNo}</td>
+    <td>${b.units}</td>
+    <td>${b.totalAmount}</td>
+    <td>${b.createdAt}</td>
+  </tr>
+</c:forEach>
+
         </tbody>
       </table>
     </c:otherwise>
